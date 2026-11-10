@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="de_integrate" name="The Miner" web_icon="delium_connect,static/description/icon.png" sequence="100"/>
+    <menuitem id="subscribe" name="Subscribe" parent="de_integrate" action="action_subscribe_to_de" sequence="10"/>
+    <menuitem id="set_env" name="Environment" parent="de_integrate" action="action_set_env" sequence="20"/>
+    <menuitem id="register_for_sync" name="Register For Sync" parent="de_integrate" action="action_sync_settings_input" sequence="30"/>
+    <menuitem id="unregister" name="Unsubscribe" parent="de_integrate" action="action_unsubscribe" sequence="40"/>
+</odoo>

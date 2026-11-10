@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_delium_sync,delium.sync,delium.sync,base.group_user,crud,
+access_delium_subscription,delium.subscription,delium.subscription,base.group_user,crud,
+access_delium_unsubscribe,delium.unsubscribe,delium.unsubscribe,base.group_user,crud,
+access_delium_environment,delium.environment,delium.environment,base.group_user,crud,
