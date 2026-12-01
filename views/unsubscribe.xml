@@ -18,23 +18,30 @@
     <field name="model">delium.unsubscribe</field>
     <field name="arch" type="xml">
       <form string="Unsubscribe">
-        <p><b><i>
-          To unsubscribe, click on the below button. Validation is required via OTP
-        </i></b></p>
         <sheet name="Unsubscribe">
-          <div class="o_stat_text">
-            <h1>Unsubscribe From Delium</h1>
+          <div class="alert alert-danger py-2 mb-3" role="alert">
+            <strong>Unsubscribe from Delium.</strong>
+            Request an OTP, then enter it with a reason to confirm.
           </div>
+
           <group>
-            <div class="o_stat_text">Phone number to send the OTP. Has to be a valid Miner User</div>
-            <field name="phone_for_unsubscribe"  />
-            <div class="o_stat_text">Initiate unsubscribe to receive an OTP.</div>
-            <button name="initiate_unsubscribe" type="object" string="Initiate Unsubscribe" class="btn-primary" />
-            <div class="o_stat_text">Enter the OTP to unsubscribe</div>
-            <field name="unsubscribe_otp_input"/>
-            <div class="o_stat_text">Reason for unsubscribing</div>
-            <field name="unsubscribe_reason"/>
-            <button name="unsubscribe" type="object" string="Unsubscribe" class="btn btn-danger"/>
+            <group string="Step 1: Request OTP" name="step_otp">
+              <field name="phone_for_unsubscribe" placeholder="Phone of a valid Miner user" widget="phone"/>
+              <div colspan="2">
+                <button name="initiate_unsubscribe" type="object" string="Initiate Unsubscribe"
+                        class="btn-secondary"/>
+              </div>
+            </group>
+
+            <group string="Step 2: Confirm" name="step_confirm">
+              <field name="unsubscribe_otp_input" placeholder="Enter the OTP"/>
+              <field name="unsubscribe_reason" placeholder="Why are you unsubscribing?"/>
+              <div colspan="2">
+                <button name="unsubscribe" type="object" string="Unsubscribe"
+                        class="btn-danger"
+                        confirm="Are you sure you want to unsubscribe from Delium?"/>
+              </div>
+            </group>
           </group>
         </sheet>
       </form>

@@ -7,7 +7,7 @@ class DeliumEnvironment(models.Model):
   _name = "delium.environment"
   _description = "Config to switch between environments to Delium's infra"
 
-  envir = fields.Selection(string="Envir", required=True, default="dev", selection=[('dev', 'dev'), ('qa', 'qa'), ('prod', 'prod')])
+  envir = fields.Selection(string="Envir", required=True, default="dev", selection=[('dev', 'Development'), ('qa', 'Quality Assurance'), ('prod', 'Production')])
 
   @api.model_create_multi
   def create(self, vals_list):

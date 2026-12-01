@@ -24,59 +24,64 @@
     <field name="model">delium.subscription</field>
     <field name="arch" type="xml">
       <form string="Subscription Details">
-        <p><b><i>
-          The below details are required for a subscription. Save these details. On save you will receive an OTP for verification.
-          Enter the OTP in the OTP verification form to complete the subscription and start the sync.
-        </i></b></p>
+        <!-- State fields: not shown, used to drive visibility below. -->
+        <field name="domain" invisible="1"/>
+        <field name="api_token" invisible="1"/>
+        <field name="otp_validated" invisible="1"/>
+
         <sheet name="Onboarding Details">
+          <widget name="web_ribbon" title="Verified" bg_color="text-bg-success"
+                  invisible="not otp_validated"/>
+
+          <div class="alert alert-info py-2 mb-3" role="status" invisible="otp_validated">
+            Fill in the details and save to receive an OTP, then verify it below to start the sync.
+          </div>
+          <div class="alert alert-success py-2 mb-3" role="status" invisible="not otp_validated">
+            Subscription verified. Contact support for any changes.
+          </div>
+
           <group>
-            <group>
-              <separator string="Business Details"/>
-              <div class="o_stat_text">Name of your business</div>
-              <field name="name" />
-              <div class="o_stat_text">External Client ID uniquely identifies you as a customer. This will be used when generating the URL for the Miner.</div>
-              <field name="external_client_id" />
-              <div class="o_stat_text">Vertical of your business</div>
-              <field name="vertical" />
-              <div class="o_stat_text">Country</div>
-              <field name="country" />
-              <div class="o_stat_text">GST Local or GST Remote</div>
-              <field name="tax_name" />
-              <div class="o_stat_text">GST No of your business</div>
-              <field name="gst_no" />
-              <div class="o_stat_text">Billing Address for invoicing.</div>
-              <field name="billing_address" />
-              <div class="o_stat_text">Billing Phone Number for invoicing</div>
-              <field name="billing_number" />
-              <div class="o_stat_text">Billing Email ID for invoicing</div>
-              <field name="billing_email" />
-
-            </group>
-            <group>
-              <separator string="User Details"/>
-              <div class="o_stat_text">Initial Username for The Miner</div>
-              <field name="user_name" />
-              <div class="o_stat_text">Initial User Email for The Miner</div>
-              <field name="user_email" />
-              <div class="o_stat_text">Initial User Phone Number for The Miner</div>
-              <field name="user_phone" />
-              <separator string="Resubscribe with a Temp token"/>
-              <div class="o_stat_text">Use this if you have already subscribed and want to reuse the previous subscription.</div>
-              <field name="temp_token" />
-              <button name="generate_temp_token" type="object" string="Generate Token" class="btn-primary" />
-              <separator string="Submit"/>
-              <button name="resubscribe" type="object" string="Subscribe Again" class="btn-primary" />
-
+            <group string="Business Details" name="business_details">
+              <field name="name" placeholder="Name of your business"/>
+              <field name="external_client_id" placeholder="Used in the Miner URL, e.g. acme001"/>
+              <field name="vertical"/>
+              <field name="country"/>
+              <field name="tax_name"/>
+              <field name="gst_no" placeholder="GST number"/>
             </group>
 
+            <group string="Contacts" name="contact_details">
+              <field name="user_name" placeholder="Initial Miner user"/>
+              <field name="user_email" placeholder="user@company.com" widget="email"/>
+              <field name="user_phone" placeholder="Phone number" widget="phone"/>
+              <field name="billing_address" placeholder="Billing address"/>
+              <field name="billing_number" placeholder="Billing phone" widget="phone"/>
+              <field name="billing_email" placeholder="billing@company.com" widget="email"/>
+            </group>
           </group>
+
           <group>
-            <separator string="Validate your subscription"/>
-            <button name="resend_otp" type="object" string="Send/Resend OTP" class="btn-primary"/>
-            <separator />
-            <div class="o_stat_text">Enter the OTP for verification</div>
-            <field name="otp_input"/>
-            <button name="verify_otp" type="object" string="Verify OTP" class="btn-success"/>
+            <group string="Validate Subscription" name="validate_group"
+                   invisible="not domain or otp_validated">
+              <field name="otp_input" placeholder="Enter the OTP from your email"/>
+              <div colspan="2" class="d-flex gap-2">
+                <button name="resend_otp" type="object" string="Send / Resend OTP"
+                        class="btn-secondary"/>
+                <button name="verify_otp" type="object" string="Verify OTP"
+                        class="btn-success"/>
+              </div>
+            </group>
+
+            <group string="Resubscribe with Temp Token" name="temp_token_group"
+                   invisible="domain">
+              <field name="temp_token" placeholder="Already subscribed? Paste token"/>
+              <div colspan="2" class="d-flex gap-2">
+                <button name="generate_temp_token" type="object" string="Generate Token"
+                        class="btn-secondary"/>
+                <button name="resubscribe" type="object" string="Subscribe Again"
+                        class="btn-primary"/>
+              </div>
+            </group>
           </group>
         </sheet>
       </form>
